@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — PromptAPP</title>
+<style>
+  body {
+    margin: 0;
+    padding: 24px;
+    background: #0C0C10;
+    color: #F2F2F5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25em;
+  }
+  h2 {
+    font-size: 1.1rem;
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+  }
+  p, li {
+    color: #C9C9D1;
+  }
+  a {
+    color: #8EA9FF;
+  }
+  ol, ul {
+    padding-left: 1.25em;
+  }
+  .meta {
+    font-size: 0.85rem;
+    color: #7A7A85;
+    margin-bottom: 2em;
+  }
+  .callout {
+    border: 1px solid #2A2A32;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 1.5em 0;
+    background: #16161C;
+  }
+  footer {
+    margin-top: 3em;
+    font-size: 0.85rem;
+    color: #7A7A85;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="meta">PromptAPP &middot; Effective date: 2 August 2026</p>
+
+  <div class="callout">
+    <p><strong>The short version</strong></p>
+    <ul>
+      <li>Every user gets an account automatically — a guest one at first, upgradeable to a
+      sign-in with Google or Apple. You are never shown a signup form.</li>
+      <li>If you sign in, the prompts you build are saved to a personal history on our server.
+      A guest's prompts stay only on their device unless they sign in.</li>
+      <li>You choose a photo. The app sends it to our server, which asks an AI service
+      (Anthropic's Claude) to describe the <strong>clothing, scene, lighting and framing</strong>
+      in it. You get back a <strong>text prompt</strong> for your own AI image tool.</li>
+      <li><strong>We do not save your photo.</strong> It is not stored on our servers, not put
+      in a database, and not kept in a file. It passes through and gets described, and the AI
+      provider that describes it (Anthropic) deletes it from their systems within 30 days. We
+      keep a small daily count of how many times you've used this feature, to keep the free
+      tier fair.</li>
+      <li>The AI is explicitly instructed — and technically prevented — from describing your
+      face, naming you, or comparing you to anyone.</li>
+      <li>A one-time in-app purchase unlocks the full app. Apple or Google handles the payment;
+      we never see or store your card details.</li>
+      <li>You can delete your account and everything tied to it, any time, from inside the app.</li>
+      <li>We do not run ads. We do not sell anything about you.</li>
+    </ul>
+  </div>
+
+  <p>The rest of this policy says the same thing in the detail the app stores require.</p>
+
+  <h2>1. Who we are</h2>
+  <p>This app, <strong>PromptAPP</strong>, is provided by <strong>ErikAsis</strong>.</p>
+  <p>If you have a question about privacy, contact us at
+  <a href="mailto:erikglasswein@gmail.com">erikglasswein@gmail.com</a>.</p>
+
+  <h2>2. What this app does with your photo</h2>
+  <p>The photo feature ("Photo to Prompt") works like this, exactly:</p>
+  <ol>
+    <li><strong>You give permission first.</strong> Before the app can open your camera or photo
+    library, you must read a consent screen explaining what is analyzed and what is never
+    analyzed, and tick a box confirming you understand. There is no way into the photo feature
+    that skips this screen. Your consent is remembered only for the current app session — close
+    the app and you will be asked again.</li>
+    <li><strong>You pick a photo.</strong> Nothing is sent anywhere at this point. The photo
+    stays on your device.</li>
+    <li><strong>You tap "Analyze Photo".</strong> Only then does the app read the image file and
+    send it to our own server component (a Supabase Edge Function). It is sent over an encrypted
+    connection.</li>
+    <li><strong>Our server asks Claude to describe the photo.</strong> Our server passes the
+    image to the <strong>Anthropic Claude API</strong>, together with strict written instructions
+    to extract <strong>only</strong>: the broad subject category (e.g. "woman", "man", "group of
+    four"), the type of setting or location, outfit and style details, lighting quality, and
+    camera framing. The same instructions forbid names, comparisons to famous people, facial
+    feature descriptions, age estimates, and ethnicity or race inferences. We use a server for
+    this specifically so that the key to the AI service never has to be shipped inside the app,
+    where anyone could extract it.</li>
+    <li><strong>We check the answer before you see it.</strong> The description that comes back
+    from Claude is run through our own filter on the server. It scans every piece of text in the
+    result for identity-revealing language — names, facial-structure words, likeness comparisons,
+    hair or skin colour, and similar. If anything trips that filter, <strong>the whole result is
+    thrown away</strong> and you simply see a message saying we could not get a clear read on the
+    photo. We do not show you a partially-cleaned result.</li>
+    <li><strong>You get text back.</strong> What returns to your device is a short structured
+    description (subject category, setting, outfit, lighting, framing) which the app turns into
+    a prompt you can copy or share. That is the entire output.</li>
+  </ol>
+
+  <h2>3. Accounts, and what we store</h2>
+  <p><strong>Every user has an account, starting the moment you open the app.</strong> We use
+  Supabase, a backend service, to create an anonymous account for you automatically — no form,
+  no email, no password. If you later choose to sign in with <strong>Google</strong> or
+  <strong>Apple</strong>, that anonymous account is upgraded to a permanent one linked to your
+  Google or Apple identity, and anything you had already built carries over. Apple's Sign in
+  with Apple, where used, may give you the option to hide your real email address behind a
+  private relay address Apple generates — that choice is Apple's, not ours.</p>
+  <p><strong>If you sign in, your prompts are saved.</strong> A signed-in user's finished
+  prompts are stored on our server (in a Supabase-hosted database) together with the metadata
+  needed to show them back to you later: the subject, scene, and AI model you built the prompt
+  for, and the date. This is so you can return to a prompt you made before. A
+  <strong>guest</strong> who has not signed in has no saved history on our side — their prompts
+  exist only on their own device, and are lost if they uninstall the app or lose the device,
+  unless they sign in first.</p>
+  <p><strong>We do not store your photo.</strong> Our server code holds the image only in
+  memory for the seconds it takes to make the analysis request, and never writes it to storage,
+  to a database, or to a log file. There is no "photo history" and no way for us to retrieve a
+  photo you analyzed — see section 4 for what our AI provider holds, and for how long. This is
+  true whether you are a guest or signed in.</p>
+  <p><strong>We keep a small usage counter for the photo feature.</strong> To keep the free
+  tier of the photo feature fair to everyone, our server keeps a per-account count of how many
+  photo analyses you've run today. That counter is just a number and a date, tied to your
+  account id — it contains none of your photo content and no description of what was in any
+  photo.</p>
+  <p><strong>Your photo library is not read in bulk.</strong> The app only ever receives the
+  single image you explicitly pick, through your device's standard photo picker.</p>
+  <p><strong>Standard technical logs.</strong> Like any internet service, our hosting provider
+  (Supabase) keeps routine operational records of requests — things like the time of a request
+  and whether it succeeded or failed. These are for keeping the service running and diagnosing
+  faults. Our code does not put your photo or the description of it into those records.</p>
+
+  <h2>4. The AI provider we use</h2>
+  <p>We use <strong>Anthropic PBC's Claude API</strong> to analyze photos. Your photo is
+  transmitted to Anthropic's service for that analysis and is processed under Anthropic's own
+  terms and privacy practices for business/API customers, which are separate from ours.</p>
+  <p>Under Anthropic's
+  <a href="https://www.anthropic.com/legal/commercial-terms">commercial API terms</a>, material
+  sent through the API is not used to train their models. Anthropic also retains material sent
+  through the API and deletes it from their systems within 30 days. See Anthropic's
+  <a href="https://www.anthropic.com/legal/privacy">privacy policy</a> for their own, current
+  statement of these practices.</p>
+  <p>We do not use any other AI provider, and no other third party receives your photo.</p>
+
+  <h2>5. What we deliberately never do</h2>
+  <ul>
+    <li>We never try to identify who you are.</li>
+    <li>We never attempt to reconstruct your face, your likeness, or any biometric
+    characteristic.</li>
+    <li>We do not perform face recognition, face matching, or face detection for identity
+    purposes.</li>
+    <li>We do not build a profile of you across photos.</li>
+  </ul>
+  <p>This is not just a promise in a document — it is enforced in the software, in two places
+  (the instructions given to the AI, and our own filter on the way back), and it has been
+  tested against deliberately difficult cases, including photographs of well-known public
+  figures and repeated close-up portraits of the same person, which the system described only
+  as, for example, "a woman" plus her clothing and surroundings.</p>
+
+  <h2>6. Permissions the app asks for</h2>
+  <ul>
+    <li><strong>Camera</strong> — only if you choose "Take Photo", so you can shoot a photo to
+    analyze.</li>
+    <li><strong>Photo library</strong> — only if you choose "Choose from Library", so you can
+    pick an existing photo.</li>
+  </ul>
+  <p>You can refuse both, and the rest of the app still works — the photo feature is one
+  optional way to fill in the prompt wizard, never the only way.</p>
+
+  <h2>7. Children</h2>
+  <p>PromptAPP is not directed at children under 13, and we do not knowingly collect personal
+  data from children under 13. If you believe a child has used the app and you want the
+  associated account removed, contact us at the address in section 1 and we will delete it.</p>
+
+  <h2>8. Your rights, and deleting your account</h2>
+  <p><strong>You can delete your account yourself, at any time, from inside the app</strong> —
+  open the app, go to <strong>Account</strong>, and choose <strong>Delete Account</strong>.
+  This works whether you are a guest or signed in with Google or Apple. Deleting removes:</p>
+  <ul>
+    <li>your account itself,</li>
+    <li>your saved prompt history (if you were signed in), and</li>
+    <li>your daily photo-analysis usage counter.</li>
+  </ul>
+  <p>Deletion happens immediately and cannot be undone by us — we do not keep a backup copy
+  after you delete. Two things deletion does <strong>not</strong> touch, because they are not
+  ours to delete: prompts you already copied or shared out of the app are yours, wherever you
+  sent them; and a purchase you made is tied to your Apple or Google account, not to ours, so
+  deleting your account here does not cancel or lose the purchase — signing in again with the
+  same Apple or Google account restores it.</p>
+  <p>If you would rather ask us in writing instead of using the in-app control — for example,
+  if you no longer have the app installed — write to the contact address in section 1, or use
+  the instructions at <a href="/delete-account">our account deletion page</a>, and we will
+  delete your account on request.</p>
+
+  <h2>9. Payments</h2>
+  <p>The app offers <strong>one</strong> in-app purchase: a one-time payment that unlocks the
+  full app permanently. There is no subscription and nothing recurring.</p>
+  <p>The purchase itself is handled entirely by <strong>Apple's App Store</strong> or
+  <strong>Google Play</strong>, using whichever card or payment method you already have on file
+  with them — we never see, receive, or store your card number or any other payment details.
+  To confirm your purchase and keep it working across reinstalls and new devices, we use
+  <strong>RevenueCat</strong>, a third-party service that receives your purchase receipt from
+  Apple or Google and tells our app whether you're unlocked. RevenueCat does not receive your
+  card details either — only the fact and identifier of the purchase, tied to your account id
+  in our system.</p>
+  <p>The unlock is a one-time purchase of <strong>$6.99 USD</strong>, offered in all regions
+  Google Play supports, with local currency conversion and applicable VAT/tax applied by Google
+  at checkout.</p>
+  <p>Refunds are handled by Apple or Google under their own refund policies, not by us
+  directly — see <a href="https://support.google.com/googleplay/answer/2479637">Google Play's
+  refund page</a> or <a href="https://support.apple.com/118223">Apple's refund page</a>.</p>
+
+  <h2>10. Changes to this policy</h2>
+  <p>If we change how the app handles your data, we will update this policy and change the
+  effective date at the top. Material changes would be announced in the app before they took
+  effect.</p>
+
+  <footer>PromptAPP &middot; <a href="/delete-account">Delete your account</a></footer>
+</main>
+</body>
+</html>
